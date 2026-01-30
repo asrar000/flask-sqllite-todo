@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Task Manager{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Task Manager</h1>
+    <p class="subtitle">Organize your tasks efficiently with our simple and powerful task management system.</p>
+    
+    <div class="hero-buttons">
+        <a href="{{ url_for('web.tasks') }}" class="btn btn-primary">View All Tasks</a>
+        <a href="{{ url_for('web.create_task') }}" class="btn btn-secondary">Create New Task</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>✅ Manage Tasks</h3>
+        <p>Create, update, and delete tasks with ease</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔍 Filter & Search</h3>
+        <p>Find tasks quickly with status filters and search</p>
+    </div>
+    <div class="feature-card">
+        <h3>📅 Track Deadlines</h3>
+        <p>Set due dates and never miss a deadline</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔌 REST API</h3>
+        <p>Full REST API support for integration</p>
+    </div>
+</div>
+
+<div class="api-info">
+    <h2>API Endpoints</h2>
+    <div class="endpoint">
+        <code>POST /api/tasks</code> - Create a new task
+    </div>
+    <div class="endpoint">
+        <code>GET /api/tasks</code> - Get all tasks (supports filters: ?status=todo, ?q=search, ?sort=due_date)
+    </div>
+    <div class="endpoint">
+        <code>GET /api/tasks/&lt;id&gt;</code> - Get a specific task
+    </div>
+    <div class="endpoint">
+        <code>PUT /api/tasks/&lt;id&gt;</code> - Update a task
+    </div>
+    <div class="endpoint">
+        <code>DELETE /api/tasks/&lt;id&gt;</code> - Delete a task
+    </div>
+</div>
+{% endblock %}
